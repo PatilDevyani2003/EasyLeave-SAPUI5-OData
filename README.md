@@ -1,35 +1,121 @@
-## Application Details
-|               |
-| ------------- |
-|**Generation Date and Time**<br>Mon Aug 03 2026 11:36:43 GMT+0530 (India Standard Time)|
-|**App Generator**<br>SAP Fiori Application Generator|
-|**App Generator Version**<br>1.27.0|
-|**Generation Platform**<br>CLI|
-|**Template Used**<br>Basic|
-|**Service Type**<br>None|
-|**Service URL**<br>N/A|
-|**Module Name**<br>easyleave|
-|**Application Title**<br>EasyLeave|
-|**Namespace**<br>com.devyani|
-|**UI5 Theme**<br>sap_horizon|
-|**UI5 Version**<br>1.150.1|
-|**Enable TypeScript**<br>False|
-|**Add Eslint configuration**<br>True, see https://www.npmjs.com/package/@sap-ux/eslint-plugin-fiori-tools#rules for the eslint rules.|
+# EasyLeave - SAPUI5 Leave Management System
 
-## easyleave
+EasyLeave is a Leave Management System developed using **SAPUI5** following the **MVC architecture** and integrated with **OData V2**. This project is being built to simulate a real-world SAP Fiori application and to learn enterprise SAPUI5 development concepts.
 
-EasyLeave - Leave Management System
+---
 
-### Starting the generated app
+## 🚀 Tech Stack
 
--   This app has been generated using the SAP Fiori tools - App Generator, as part of the SAP Fiori tools suite.  To launch the generated application, run the following from the generated application root folder:
+- SAPUI5
+- SAP Fiori
+- JavaScript (ES6)
+- XML Views
+- MVC Architecture
+- OData V2
+- Mock OData Middleware (`@sap-ux/ui5-middleware-fe-mockserver`)
+- JSON (Mock Data)
+
+---
+
+## 📂 Project Structure
 
 ```
-    npm start
+webapp/
+│── controller/
+│── view/
+│── model/
+│── localService/
+│   ├── metadata.xml
+│   └── mockdata/
+├── Component.js
+├── manifest.json
 ```
 
-#### Pre-requisites:
+---
 
-1. Active NodeJS LTS (Long Term Support) version and associated supported NPM version.  (See https://nodejs.org)
+## ✅ Features Implemented
 
+- SAPUI5 MVC Project Structure
+- XML Views & Controllers
+- Routing Configuration
+- OData V2 Model Configuration
+- Mock OData Service Integration
+- Entity & EntitySet Definition
+- Mock Data using `metadata.xml` and `LeaveSet.json`
+- Responsive SAPUI5 Application Setup
 
+---
+
+## 🚧 Features Under Development
+
+- Read Data using OData (`read()`)
+- Create Leave Request
+- Update Leave Request
+- Delete Leave Request
+- Search & Filter
+- Sorting
+- Dialog Fragments
+- Formatter Functions
+- Busy Indicator
+- Manager Approval Workflow
+- Dashboard & KPIs
+
+---
+
+## ▶️ Run the Project
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Run Application
+
+```bash
+npm start
+```
+
+### Run with Mock OData Service
+
+```bash
+npm run start-mock
+```
+
+---
+
+## 📖 Learning Objectives
+
+This project is focused on learning:
+
+- SAPUI5 & SAP Fiori Development
+- OData V2 Integration
+- Enterprise MVC Architecture
+- Data Binding
+- CRUD Operations
+- Fragments & Dialogs
+- Routing
+- Formatter
+- SAPUI5 Best Practices
+
+---
+
+## 📌 Future Scope
+
+- Complete OData CRUD Operations
+- Leave Approval Workflow
+- Employee & Manager Modules
+- Dashboard with Analytics
+- Value Help Dialog
+- Form Validation
+- Integration with Real SAP ABAP OData Service
+
+---
+
+## 👩‍💻 Developer
+
+**Devyani Patil**
+
+SAPUI5 / SAP Fiori Developer
+
+GitHub: https://github.com/PatilDevyani2003
