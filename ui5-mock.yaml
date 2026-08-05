@@ -1,0 +1,33 @@
+specVersion: "4.0"
+
+metadata:
+  name: com.devyani.easyleave
+
+type: application
+
+server:
+  customMiddleware:
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false
+        ui5:
+          path:
+            - /resources
+            - /test-resources
+          url: https://ui5.sap.com
+
+    - name: sap-fe-mockserver
+      afterMiddleware: fiori-tools-proxy
+      configuration:
+        services:
+          - urlPath: /odata/v2/easyleave
+            metadataPath: ./webapp/localService/metadata.xml
+            mockdataPath: ./webapp/localService/mockdata
+
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300

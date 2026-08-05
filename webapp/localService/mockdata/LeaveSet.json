@@ -1,0 +1,22 @@
+[
+  {
+    "LeaveId": "1001",
+    "EmployeeId": "E101",
+    "EmployeeName": "Devyani",
+    "LeaveType": "Casual",
+    "FromDate": "/Date(1786320000000)/",
+    "ToDate": "/Date(1786492800000)/",
+    "Reason": "Family Function",
+    "Status": "Pending"
+  },
+  {
+    "LeaveId": "1002",
+    "EmployeeId": "E102",
+    "EmployeeName": "Rahul",
+    "LeaveType": "Sick",
+    "FromDate": "/Date(1786924800000)/",
+    "ToDate": "/Date(1787011200000)/",
+    "Reason": "Fever",
+    "Status": "Approved"
+  }
+]

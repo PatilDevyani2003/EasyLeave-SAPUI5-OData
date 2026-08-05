@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx">
+    <edmx:DataServices>
+        <Schema Namespace="EasyLeave" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="Leave">
+                <Key>
+                    <PropertyRef Name="LeaveId" />
+                </Key>
+                <!-- Table Column Headers -->
+                <Property Name="LeaveId" Type="Edm.String" Nullable="false" MaxLength="10" />
+
+                <Property Name="EmployeeId" Type="Edm.String" Nullable="false" MaxLength="10" />
+
+                <Property Name="EmployeeName" Type="Edm.String" MaxLength="50" />
+
+                <Property Name="LeaveType" Type="Edm.String" MaxLength="20" />
+
+                <Property Name="FromDate" Type="Edm.DateTime" />
+
+                <Property Name="ToDate" Type="Edm.DateTime" />
+
+                <Property Name="Reason" Type="Edm.String" MaxLength="200" />
+
+                <Property Name="Status" Type="Edm.String" MaxLength="20" />
+            </EntityType>
+            <EntityContainer Name="EasyLeaveEntities" m:IsDefaultEntityContainer="true" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata">
+                <EntitySet Name="LeaveSet" EntityType="EasyLeave.Leave" />
+            </EntityContainer>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

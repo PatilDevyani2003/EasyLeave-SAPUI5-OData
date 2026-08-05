@@ -1,0 +1,131 @@
+{
+  "_version": "1.85.0",
+  "sap.app": {
+    "id": "com.devyani.easyleave",  
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "dataSources": {
+    "mainService": {                
+      "uri": "/odata/v2/easyleave/",
+      "type": "OData",
+      "settings": {
+        "odataVersion": "2.0"
+      }
+    }
+    },
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.27.0",
+      "toolsId": "9c305829-ae5f-41e2-a36d-b97cc69835de"
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "EasyLeave-display": {
+          "semanticObject": "EasyLeave",
+          "action": "display",
+          "title": "{{EasyLeave-display.flpTitle}}",
+          "subTitle": "{{EasyLeave-display.flpSubtitle}}",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.150.1",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "": {
+           "type": "sap.ui.model.odata.v2.ODataModel",
+            "dataSource": "mainService",
+          "settings": {
+          "defaultBindingMode": "TwoWay",
+          "defaultCountMode": "Inline"
+          }
+        },
+
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.devyani.easyleave.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.devyani.easyleave.view",
+        "async": true,
+        "viewPath": "com.devyani.easyleave.view"
+      },
+      "routes": [
+        {
+          "name": "RouteHome",
+          "pattern": ":?query:",
+          "target": [
+            "TargetHome"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetHome": {
+          "id": "Home",
+          "name": "Home"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "com.devyani.easyleave.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}
