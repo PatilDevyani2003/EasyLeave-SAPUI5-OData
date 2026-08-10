@@ -61,7 +61,21 @@
             <!-- Active Leaves -->
             <Table
                 id="idMyLeavesTable"
-                items="{/LeaveSet}"
+                items="{
+        path: '/LeaveSet',
+        filters: [
+            {
+                path: 'EmployeeId',
+                operator: 'EQ',
+                value1: 'EMP1001'
+            },
+            {
+                path: 'Status',
+                operator: 'NE',
+                value1: 'Cancelled'
+            }
+        ]
+    }"
                 growing="true"
                 growingThreshold="10">
 
@@ -122,7 +136,10 @@
                                 }" />
 
                             <ObjectStatus
-                                text="{Status}" />
+                                text="{Status}"
+                                state="{= ${Status} === 'Approved' ? 'Success'
+                              : ${Status} === 'Rejected' ? 'Error'
+                              : 'Warning' }" />
 
                             <HBox>
 

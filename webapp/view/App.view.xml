@@ -12,8 +12,10 @@
             <OverflowToolbar>
 
                 <Button
-                    icon="sap-icon://menu2"
-                    type="Transparent"/>
+    id="idSideNavToggle"
+    icon="sap-icon://menu2"
+    type="Transparent"
+    press=".onSideNavToggle"/>
 
                 <Title text="EasyLeave"/>
 

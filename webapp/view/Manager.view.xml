@@ -3,10 +3,143 @@
     xmlns:mvc="sap.ui.core.mvc"
     xmlns="sap.m">
 
-    <Page title="Manager Approval">
+    <Page
+        id="idManagerPage"
+        title="Manager Approval">
+
         <content>
-            <Title text="Manager Approval"/>
+
+            <Table
+                id="idManagerTable"
+                items="{/LeaveSet}"
+                growing="true"
+                growingThreshold="10">
+
+                <headerToolbar>
+
+                    <Toolbar>
+
+                        <Title
+                            text="Leave Requests" />
+
+                        <ToolbarSpacer />
+
+                        <Text
+                            text="All Employee Requests" />
+
+                    </Toolbar>
+
+                </headerToolbar>
+
+                <columns>
+
+                    <Column>
+                        <Text text="Leave ID" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Employee ID" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Employee Name" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Leave Type" />
+                    </Column>
+
+                    <Column>
+                        <Text text="From Date" />
+                    </Column>
+
+                    <Column>
+                        <Text text="To Date" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Reason" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Status" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Action" />
+                    </Column>
+
+                </columns>
+
+                <items>
+
+                    <ColumnListItem>
+
+                        <cells>
+
+                            <Text text="{LeaveId}" />
+
+                            <Text text="{EmployeeId}" />
+
+                            <Text text="{EmployeeName}" />
+
+                            <Text text="{LeaveType}" />
+
+                            <Text
+                                text="{
+                                    path: 'FromDate',
+                                    type: 'sap.ui.model.type.Date',
+                                    formatOptions: {
+                                        pattern: 'dd MMM yyyy'
+                                    }
+                                }" />
+
+                            <Text
+                                text="{
+                                    path: 'ToDate',
+                                    type: 'sap.ui.model.type.Date',
+                                    formatOptions: {
+                                        pattern: 'dd MMM yyyy'
+                                    }
+                                }" />
+
+                            <Text
+                                text="{Reason}" />
+
+                            <ObjectStatus
+                        text="{Status}"
+                        state="{= ${Status} === 'Approved' ? 'Success'
+                              : ${Status} === 'Rejected' ? 'Error'
+                              : 'Warning' }"/>
+
+                            <HBox>
+
+                                <Button
+                                    icon="sap-icon://accept"
+                                    type="Transparent"
+                                    tooltip="Approve"
+                                    visible="{= ${Status} === 'Pending' }"
+                                    press=".onApproveLeave" />
+
+                                <Button
+                                    icon="sap-icon://decline"
+                                    type="Transparent"
+                                    tooltip="Reject"
+                                    visible="{= ${Status} === 'Pending' }"
+                                    press=".onRejectLeave" />
+
+                            </HBox>
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
         </content>
+
     </Page>
 
 </mvc:View>

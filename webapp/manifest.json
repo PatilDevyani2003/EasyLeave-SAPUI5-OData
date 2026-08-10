@@ -1,22 +1,21 @@
 {
   "_version": "1.85.0",
   "sap.app": {
-    "id": "com.devyani.easyleave",  
+    "id": "com.devyani.easyleave",
     "type": "application",
     "i18n": "i18n/i18n.properties",
     "dataSources": {
-    "mainService": {                
-      "uri": "/odata/v2/easyleave/",
-      "type": "OData",
-      "settings": {
-        "odataVersion": "2.0"
+      "mainService": {
+        "uri": "/odata/v2/easyleave/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "2.0"
+        }
       }
-    }
     },
     "applicationVersion": {
       "version": "0.0.1"
     },
-
     "title": "{{appTitle}}",
     "description": "{{appDescription}}",
     "resources": "resources.json",
@@ -72,14 +71,13 @@
     },
     "models": {
       "": {
-           "type": "sap.ui.model.odata.v2.ODataModel",
-            "dataSource": "mainService",
-          "settings": {
+        "type": "sap.ui.model.odata.v2.ODataModel",
+        "dataSource": "mainService",
+        "settings": {
           "defaultBindingMode": "TwoWay",
           "defaultCountMode": "Inline"
-          }
-        },
-
+        }
+      },
       "i18n": {
         "type": "sap.ui.model.resource.ResourceModel",
         "settings": {
@@ -106,37 +104,46 @@
         "async": true,
         "viewPath": "com.devyani.easyleave.view"
       },
-     "routes": [
-  {
-    "name": "RouteDashboard",
-    "pattern": "",
-    "target": "TargetDashboard"
-  },
-  {
-    "name": "RouteMyLeaves",
-    "pattern": "myLeaves",
-    "target": "TargetMyLeaves"
-  },
-  {
-    "name": "RouteManager",
-    "pattern": "manager",
-    "target": "TargetManager"
-  }
-],
+      "routes": [
+        {
+          "name": "RouteDashboard",
+          "pattern": "",
+          "target": "TargetDashboard"
+        },
+        {
+          "name": "RouteMyLeaves",
+          "pattern": "myLeaves",
+          "target": "TargetMyLeaves"
+        },
+        {
+          "name": "RouteManager",
+          "pattern": "manager",
+          "target": "TargetManager"
+        },
+        {
+          "name": "RouteApplyLeave",
+          "pattern": "applyLeave",
+          "target": "TargetApplyLeave"
+        }
+      ],
       "targets": {
-  "TargetDashboard": {
-    "id": "Dashboard",
-    "name": "Dashboard"
-  },
-  "TargetMyLeaves": {
-    "id": "MyLeaves",
-    "name": "MyLeaves"
-  },
-  "TargetManager": {
-    "id": "Manager",
-    "name": "Manager"
-  }
-}
+        "TargetDashboard": {
+          "id": "Dashboard",
+          "name": "Dashboard"
+        },
+        "TargetMyLeaves": {
+          "id": "MyLeaves",
+          "name": "MyLeaves"
+        },
+        "TargetManager": {
+          "id": "Manager",
+          "name": "Manager"
+        },
+        "TargetApplyLeave": {
+          "id": "ApplyLeave",
+          "name": "ApplyLeave"
+        }
+      }
     },
     "rootView": {
       "viewName": "com.devyani.easyleave.view.App",

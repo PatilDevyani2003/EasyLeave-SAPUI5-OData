@@ -8,14 +8,7 @@
 
    <content>
 
-    <Button
-        id="idApplyLeaveBtn"
-        text="Apply Leave"
-        type="Emphasized"
-        icon="sap-icon://add"
-        press=".onApplyLeave"
-        class="applyLeaveButton sapUiSmallMargin"/>
-
+    
     <!-- Dashboard KPI Cards -->
     <l:Grid
         id="idDashboardGrid"

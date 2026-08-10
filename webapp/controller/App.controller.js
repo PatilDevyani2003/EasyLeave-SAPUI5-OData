@@ -18,7 +18,19 @@ sap.ui.define(["sap/ui/core/mvc/Controller"], (Controller) => {
         case "manager":
           oRouter.navTo("RouteManager");
           break;
+
+        case "applyLeave":
+          oRouter.navTo("RouteApplyLeave");
+          break;
       }
+    },
+    // This function is called when the user clicks on the side navigation toggle button
+    onSideNavToggle: function () {
+      var oToolPage = this.byId("toolPage");
+
+      oToolPage.setSideExpanded(
+        !oToolPage.getSideExpanded()
+      );
     },
   });
 });
