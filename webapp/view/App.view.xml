@@ -1,7 +1,77 @@
-<mvc:View controllerName="com.devyani.easyleave.controller.App"
+<mvc:View
+    controllerName="com.devyani.easyleave.controller.App"
     displayBlock="true"
     xmlns:mvc="sap.ui.core.mvc"
-    xmlns="sap.m">
-    <App id="app">
-    </App>
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt">
+
+    <tnt:ToolPage id="toolPage">
+
+        <tnt:header>
+
+            <OverflowToolbar>
+
+                <Button
+                    icon="sap-icon://menu2"
+                    type="Transparent"/>
+
+                <Title text="EasyLeave"/>
+
+                <ToolbarSpacer/>
+
+                <Button
+                    icon="sap-icon://bell"
+                    type="Transparent"/>
+
+                <Avatar
+                    displayShape="Circle"
+                    initials="DP"/>
+
+            </OverflowToolbar>
+
+        </tnt:header>
+
+        <tnt:sideContent>
+
+            <tnt:SideNavigation
+            itemSelect=".onItemSelect">
+
+                <tnt:NavigationList>
+
+                    <tnt:NavigationListItem
+                     key="dashboard"
+                     text="Dashboard"
+                     icon="sap-icon://home"/>
+
+                    <tnt:NavigationListItem
+                     id="idMyLeavesNav"
+                     key="myLeaves"
+                     text="My Leaves"
+                     icon="sap-icon://calendar"/>
+
+                    <tnt:NavigationListItem
+                     id="idApplyLeaveNav"
+                     key="applyLeave"
+                     text="Apply Leave"
+                     icon="sap-icon://add"/>
+                    <tnt:NavigationListItem
+                     id="idManagerNav"
+                     key="manager"
+                     text="Manager"
+                     icon="sap-icon://employee"/>
+
+                </tnt:NavigationList>
+
+            </tnt:SideNavigation>
+
+        </tnt:sideContent>
+
+        <tnt:mainContents>
+
+            <App id="app"/>
+
+        </tnt:mainContents>
+
+    </tnt:ToolPage>
+
 </mvc:View>

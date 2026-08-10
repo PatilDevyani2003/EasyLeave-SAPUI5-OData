@@ -1,0 +1,12 @@
+<mvc:View
+    controllerName="com.devyani.easyleave.controller.Manager"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <Page title="Manager Approval">
+        <content>
+            <Title text="Manager Approval"/>
+        </content>
+    </Page>
+
+</mvc:View>

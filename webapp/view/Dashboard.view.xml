@@ -1,0 +1,132 @@
+<mvc:View
+    controllerName="com.devyani.easyleave.controller.Dashboard"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout">
+
+    <Page id="page" title="{i18n>title}">
+
+   <content>
+
+    <Button
+        id="idApplyLeaveBtn"
+        text="Apply Leave"
+        type="Emphasized"
+        icon="sap-icon://add"
+        press=".onApplyLeave"
+        class="applyLeaveButton sapUiSmallMargin"/>
+
+    <!-- Dashboard KPI Cards -->
+    <l:Grid
+        id="idDashboardGrid"
+        class="dashboardGrid sapUiResponsiveMargin"
+        defaultSpan="XL3 L3 M6 S12"
+        hSpacing="1"
+        vSpacing="1">
+
+        <!-- Total Leaves -->
+        <GenericTile
+            id="idTotalLeavesTile"
+            class="dashboardTile"
+            header="Total Leaves"
+            subheader="0"
+            press=".onTotalLeavesPress"/>
+
+        <!-- Pending Leaves -->
+        <GenericTile
+            id="idPendingLeavesTile"
+            class="dashboardTile"
+            header="Pending"
+            subheader="0"
+            press=".onPendingLeavesPress"/>
+
+        <!-- Approved Leaves -->
+        <GenericTile
+            id="idApprovedLeavesTile"
+            class="dashboardTile"
+            header="Approved"
+            subheader="0"
+            press=".onApprovedLeavesPress"/>
+
+        <!-- Rejected Leaves -->
+        <GenericTile
+            id="idRejectedLeavesTile"
+            class="dashboardTile"
+            header="Rejected"
+            subheader="0"
+            press=".onRejectedLeavesPress"/>
+
+    </l:Grid>
+
+    <!-- Recent Leave Requests -->
+<VBox
+    id="idRecentLeaveSection"
+    class="sapUiLargeMarginTop">
+
+    <Title
+        id="idRecentLeaveTitle"
+        text="Recent Leave Requests"
+        level="H3"
+        class="sapUiSmallMarginBottom"/>
+
+    <Table
+        id="idRecentLeaveTable"
+        class="dashboardTable"
+        items="{/LeaveSet}"
+        growing="true"
+        growingThreshold="5">
+
+        <columns>
+
+            <Column id="idColLeaveId">
+                <Text text="Leave ID"/>
+            </Column>
+
+            <Column id="idColEmployee">
+                <Text text="Employee"/>
+            </Column>
+
+            <Column id="idColLeaveType">
+                <Text text="Leave Type"/>
+            </Column>
+
+            <Column id="idColStatus">
+                <Text text="Status"/>
+            </Column>
+
+        </columns>
+
+        <items>
+
+            <ColumnListItem
+                type="Navigation"
+                press=".onLeavePress">
+
+                <cells>
+
+                    <Text text="{LeaveId}"/>
+
+                    <Text text="{EmployeeName}"/>
+
+                    <Text text="{LeaveType}"/>
+
+                    <ObjectStatus
+                        text="{Status}"
+                        state="{= ${Status} === 'Approved' ? 'Success'
+                              : ${Status} === 'Rejected' ? 'Error'
+                              : 'Warning' }"/>
+
+                </cells>
+
+            </ColumnListItem>
+
+        </items>
+
+    </Table>
+
+</VBox>
+
+    </content>
+    </Page>
+
+</mvc:View>

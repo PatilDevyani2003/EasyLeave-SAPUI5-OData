@@ -1,0 +1,70 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog
+        id="idApplyLeaveDialog"
+        title="Apply Leave"
+        contentWidth="32rem"
+        class="applyLeaveDialog">
+
+        <content>
+            <VBox class="sapUiMediumMargin">
+
+                <Label
+                    text="Employee Name"
+                    class="sapUiSmallMarginTop"/>
+                <Input
+                    id="idEmployeeNameInput"
+                    placeholder="Enter employee name"/>
+
+                <Label
+                    text="Leave Type"
+                    class="sapUiSmallMarginTop"/>
+                <Select id="idLeaveTypeSelect">
+                    <items>
+                        <core:Item key="Casual" text="Casual Leave"/>
+                        <core:Item key="Sick" text="Sick Leave"/>
+                        <core:Item key="Annual" text="Annual Leave"/>
+                    </items>
+                </Select>
+
+                <Label
+                    text="From Date"
+                    class="sapUiSmallMarginTop"/>
+                <DatePicker id="idFromDatePicker"/>
+
+                <Label
+                    text="To Date"
+                    class="sapUiSmallMarginTop"/>
+                <DatePicker id="idToDatePicker"/>
+
+                <Label
+                    text="Reason"
+                    class="sapUiSmallMarginTop"/>
+                <TextArea
+                    id="idReasonInput"
+                    rows="3"
+                    placeholder="Enter reason"/>
+
+            </VBox>
+        </content>
+
+        <beginButton>
+            <Button
+                id="idSaveLeaveBtn"
+                text="Submit"
+                type="Emphasized"
+                press=".onSubmitLeave"/>
+        </beginButton>
+
+        <endButton>
+            <Button
+                id="idCancelLeaveBtn"
+                text="Cancel"
+                press=".onCloseApplyLeave"/>
+        </endButton>
+
+    </Dialog>
+
+</core:FragmentDefinition>

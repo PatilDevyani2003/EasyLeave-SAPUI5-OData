@@ -62,7 +62,8 @@
       "minUI5Version": "1.150.1",
       "libs": {
         "sap.m": {},
-        "sap.ui.core": {}
+        "sap.ui.core": {},
+        "sap.tnt": {}
       }
     },
     "contentDensities": {
@@ -105,21 +106,37 @@
         "async": true,
         "viewPath": "com.devyani.easyleave.view"
       },
-      "routes": [
-        {
-          "name": "RouteHome",
-          "pattern": ":?query:",
-          "target": [
-            "TargetHome"
-          ]
-        }
-      ],
+     "routes": [
+  {
+    "name": "RouteDashboard",
+    "pattern": "",
+    "target": "TargetDashboard"
+  },
+  {
+    "name": "RouteMyLeaves",
+    "pattern": "myLeaves",
+    "target": "TargetMyLeaves"
+  },
+  {
+    "name": "RouteManager",
+    "pattern": "manager",
+    "target": "TargetManager"
+  }
+],
       "targets": {
-        "TargetHome": {
-          "id": "Home",
-          "name": "Home"
-        }
-      }
+  "TargetDashboard": {
+    "id": "Dashboard",
+    "name": "Dashboard"
+  },
+  "TargetMyLeaves": {
+    "id": "MyLeaves",
+    "name": "MyLeaves"
+  },
+  "TargetManager": {
+    "id": "Manager",
+    "name": "Manager"
+  }
+}
     },
     "rootView": {
       "viewName": "com.devyani.easyleave.view.App",

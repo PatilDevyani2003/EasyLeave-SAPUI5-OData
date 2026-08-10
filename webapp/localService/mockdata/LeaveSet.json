@@ -1,22 +1,122 @@
 [
-  {
-    "LeaveId": "1001",
-    "EmployeeId": "E101",
-    "EmployeeName": "Devyani",
-    "LeaveType": "Casual",
-    "FromDate": "/Date(1786320000000)/",
-    "ToDate": "/Date(1786492800000)/",
-    "Reason": "Family Function",
-    "Status": "Pending"
-  },
-  {
-    "LeaveId": "1002",
-    "EmployeeId": "E102",
-    "EmployeeName": "Rahul",
-    "LeaveType": "Sick",
-    "FromDate": "/Date(1786924800000)/",
-    "ToDate": "/Date(1787011200000)/",
-    "Reason": "Fever",
-    "Status": "Approved"
-  }
+    {
+        "LeaveId": "1001",
+        "EmployeeId": "EMP1001",
+        "EmployeeName": "Devyani",
+        "LeaveType": "Annual",
+        "FromDate": "2026-08-10T00:00:00",
+        "ToDate": "2026-08-12T00:00:00",
+        "Reason": "Vacation",
+        "Status": "Pending"
+    },
+    {
+        "LeaveId": "1002",
+        "EmployeeId": "EMP1002",
+        "EmployeeName": "Rahul",
+        "LeaveType": "Sick",
+        "FromDate": "2026-08-11T00:00:00",
+        "ToDate": "2026-08-12T00:00:00",
+        "Reason": "Not feeling well",
+        "Status": "Approved"
+    },
+    {
+        "LeaveId": "1003",
+        "EmployeeId": "EMP1003",
+        "EmployeeName": "Priya",
+        "LeaveType": "Casual",
+        "FromDate": "2026-08-17T00:00:00",
+        "ToDate": "2026-08-19T00:00:00",
+        "Reason": "Not feeling well",
+        "Status": "Pending"
+    },
+    {
+        "LeaveId": "1004",
+        "EmployeeId": "EMP1001",
+        "EmployeeName": "Devyani",
+        "LeaveType": "Sick",
+        "FromDate": "2026-08-25T00:00:00",
+        "ToDate": "2026-08-29T00:00:00",
+        "Reason": "Medical appointment",
+        "Status": "Approved"
+    },
+    {
+        "LeaveId": "1005",
+        "EmployeeId": "EMP1004",
+        "EmployeeName": "Amit",
+        "LeaveType": "Annual",
+        "FromDate": "2026-08-18T00:00:00",
+        "ToDate": "2026-08-22T00:00:00",
+        "Reason": "Family event",
+        "Status": "Cancelled"
+    },
+    {
+        "LeaveId": "1006",
+        "EmployeeId": "EMP1005",
+        "EmployeeName": "Sneha",
+        "LeaveType": "Sick",
+        "FromDate": "2026-08-23T00:00:00",
+        "ToDate": "2026-08-26T00:00:00",
+        "Reason": "Medical appointment",
+        "Status": "Pending"
+    },
+    {
+        "LeaveId": "1007",
+        "EmployeeId": "EMP1001",
+        "EmployeeName": "Devyani",
+        "LeaveType": "Sick",
+        "FromDate": "2026-08-23T00:00:00",
+        "ToDate": "2026-08-24T00:00:00",
+        "Reason": "Medical appointment",
+        "Status": "Pending"
+    },
+    {
+        "LeaveId": "1008",
+        "EmployeeId": "EMP1001",
+        "EmployeeName": "Devyani",
+        "LeaveType": "Casual",
+        "FromDate": "2026-08-29T00:00:00",
+        "ToDate": "2026-08-30T00:00:00",
+        "Reason": "Family event",
+        "Status": "Cancelled"
+    },
+    {
+        "LeaveId": "1009",
+        "EmployeeId": "EMP1001",
+        "EmployeeName": "Devyani",
+        "LeaveType": "Sick",
+        "FromDate": "2026-09-02T00:00:00",
+        "ToDate": "2026-09-04T00:00:00",
+        "Reason": "Family commitment",
+        "Status": "Pending"
+    },
+    {
+        "LeaveId": "1010",
+        "EmployeeId": "EMP1001",
+        "EmployeeName": "Devyani",
+        "LeaveType": "Sick",
+        "FromDate": "2026-09-15T00:00:00",
+        "ToDate": "2026-09-19T00:00:00",
+        "Reason": "Medical appointment",
+        "Status": "Approved"
+    },
+    {
+        "LeaveId": "1011",
+        "EmployeeId": "EMP1004",
+        "EmployeeName": "Amit",
+        "LeaveType": "Sick",
+        "FromDate": "2026-09-13T00:00:00",
+        "ToDate": "2026-09-14T00:00:00",
+        "Reason": "Medical appointment",
+        "Status": "Pending"
+    },
+    {
+        "LeaveId": "1012",
+        "EmployeeId": "EMP1001",
+        "EmployeeName": "Devyani",
+        "LeaveType": "Casual",
+        "FromDate": "2026-09-11T00:00:00",
+        "ToDate": "2026-09-14T00:00:00",
+        "Reason": "Personal work",
+        "Status": "Approved"
+    }
 ]

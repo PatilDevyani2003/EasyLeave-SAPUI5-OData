@@ -1,0 +1,254 @@
+<mvc:View
+    controllerName="com.devyani.easyleave.controller.MyLeaves"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Page
+        id="idMyLeavesPage"
+        title="My Leaves">
+
+        <content>
+
+            <!-- Search + Status Filter -->
+            <Toolbar
+                id="idLeaveFilterToolbar"
+                class="sapUiSmallMarginBottom">
+
+                <SearchField
+                    id="idLeaveSearch"
+                    width="20rem"
+                    placeholder="Search Leave Type"
+                    liveChange=".onSearchLeave" />
+
+                <ToolbarSpacer />
+
+                <Label
+                    id="idStatusFilterLabel"
+                    text="Status:"
+                    class="sapUiTinyMarginEnd" />
+
+                <Select
+                    id="idStatusFilter"
+                    width="10rem"
+                    change=".onStatusFilterChange">
+
+                    <items>
+
+                        <core:Item
+                            key=""
+                            text="All Status" />
+
+                        <core:Item
+                            key="Pending"
+                            text="Pending" />
+
+                        <core:Item
+                            key="Approved"
+                            text="Approved" />
+
+                        <core:Item
+                            key="Rejected"
+                            text="Rejected" />
+
+                    </items>
+
+                </Select>
+
+            </Toolbar>
+
+
+            <!-- Active Leaves -->
+            <Table
+                id="idMyLeavesTable"
+                items="{/LeaveSet}"
+                growing="true"
+                growingThreshold="10">
+
+                <columns>
+
+                    <Column id="idMyLeaveIdColumn">
+                        <Text text="Leave ID" />
+                    </Column>
+
+                    <Column id="idMyLeaveTypeColumn">
+                        <Text text="Leave Type" />
+                    </Column>
+
+                    <Column id="idMyFromDateColumn">
+                        <Text text="From Date" />
+                    </Column>
+
+                    <Column id="idMyToDateColumn">
+                        <Text text="To Date" />
+                    </Column>
+
+                    <Column id="idMyStatusColumn">
+                        <Text text="Status" />
+                    </Column>
+
+                    <Column id="idMyActionColumn">
+                        <Text text="Action" />
+                    </Column>
+
+                </columns>
+
+                <items>
+
+                    <ColumnListItem>
+
+                        <cells>
+
+                            <Text text="{LeaveId}" />
+
+                            <Text text="{LeaveType}" />
+
+                            <Text
+                                text="{
+                                    path: 'FromDate',
+                                    type: 'sap.ui.model.type.Date',
+                                    formatOptions: {
+                                        pattern: 'dd MMM yyyy'
+                                    }
+                                }" />
+
+                            <Text
+                                text="{
+                                    path: 'ToDate',
+                                    type: 'sap.ui.model.type.Date',
+                                    formatOptions: {
+                                        pattern: 'dd MMM yyyy'
+                                    }
+                                }" />
+
+                            <ObjectStatus
+                                text="{Status}" />
+
+                            <HBox>
+
+                                <!-- Edit only Pending -->
+                                <Button
+                                    id="idEditLeaveBtn"
+                                    icon="sap-icon://edit"
+                                    visible="{= ${Status} === 'Pending' }"
+                                    type="Transparent"
+                                    tooltip="Edit Leave"
+                                    press=".onEditLeave" />
+
+                                <!-- Cancel only Pending -->
+                                <Button
+                                    id="idCancelLeaveBtn"
+                                    icon="sap-icon://sys-cancel"
+                                    visible="{= ${Status} === 'Pending' }"
+                                    type="Transparent"
+                                    tooltip="Cancel Leave"
+                                    press=".onCancelLeave" />
+
+                            </HBox>
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+
+            <!-- Cancelled Leaves -->
+            <Title
+                id="idCancelledLeavesTitle"
+                text="Cancelled Leaves"
+                level="H3"
+                class="sapUiMediumMarginTop sapUiSmallMarginBottom" />
+
+
+            <Table
+                id="idCancelledLeavesTable"
+                items="{
+                    path: '/LeaveSet',
+                    filters: [
+                        {
+                            path: 'EmployeeId',
+                            operator: 'EQ',
+                            value1: 'EMP1001'
+                        },
+                        {
+                            path: 'Status',
+                            operator: 'EQ',
+                            value1: 'Cancelled'
+                        }
+                    ]
+                }"
+                growing="true"
+                growingThreshold="10">
+
+                <columns>
+
+                    <Column>
+                        <Text text="Leave ID" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Leave Type" />
+                    </Column>
+
+                    <Column>
+                        <Text text="From Date" />
+                    </Column>
+
+                    <Column>
+                        <Text text="To Date" />
+                    </Column>
+
+                    <Column>
+                        <Text text="Status" />
+                    </Column>
+
+                </columns>
+
+                <items>
+
+                    <ColumnListItem>
+
+                        <cells>
+
+                            <Text text="{LeaveId}" />
+
+                            <Text text="{LeaveType}" />
+
+                            <Text
+                                text="{
+                                    path: 'FromDate',
+                                    type: 'sap.ui.model.type.Date',
+                                    formatOptions: {
+                                        pattern: 'dd MMM yyyy'
+                                    }
+                                }" />
+
+                            <Text
+                                text="{
+                                    path: 'ToDate',
+                                    type: 'sap.ui.model.type.Date',
+                                    formatOptions: {
+                                        pattern: 'dd MMM yyyy'
+                                    }
+                                }" />
+
+                            <ObjectStatus
+                                text="{Status}"
+                                state="Error" />
+
+                        </cells>
+
+                    </ColumnListItem>
+
+                </items>
+
+            </Table>
+
+        </content>
+
+    </Page>
+
+</mvc:View>
