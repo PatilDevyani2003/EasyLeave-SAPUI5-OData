@@ -92,7 +92,9 @@ Implemented OData operations:
 READ     → Retrieve leave records
 CREATE   → Submit new leave requests
 UPDATE   → Edit, approve and reject leave requests
+```
 
+---
 
 ## 🧪 Mock OData Service
 
@@ -103,8 +105,11 @@ The mock service uses:
 ```text
 webapp/localService/metadata.xml
 webapp/localService/mockdata/LeaveSet.json
+```
 
-Mock OData Flow
+**Mock OData Flow**
+
+```text
 SAPUI5 Application
         ↓
     OData V2 Model
@@ -112,22 +117,49 @@ SAPUI5 Application
    Mock OData Server
         ↓
  metadata.xml + LeaveSet.json
- 
-▶️ Run Locally
-Clone the Repository
+```
+
+---
+
+## ▶️ Run Locally
+
+**Clone the Repository**
+
+```bash
 git clone https://github.com/PatilDevyani2003/EasyLeave-SAPUI5-OData.git
-Navigate to the Project
+```
+
+**Navigate to the Project**
+
+```bash
 cd EasyLeave-SAPUI5-OData
-Install Dependencies
+```
+
+**Install Dependencies**
+
+```bash
 npm install
-Start the Application
+```
+
+**Start the Application**
+
+```bash
 npm start
-Run with Mock OData Service
+```
+
+**Run with Mock OData Service**
+
+```bash
 npm run start-mock
+```
 
 The Mock Server allows the application to run locally without requiring a real SAP backend.
 
-🔄 Application Workflow
+---
+
+## 🔄 Application Workflow
+
+```text
 Employee
    │
    ├── Apply Leave
@@ -140,44 +172,57 @@ Employee
         Manager
         ├── Approve
         └── Reject
+```
 
-📚 SAPUI5 Concepts Demonstrated
-MVC Architecture
-OData V2 Integration
-OData CRUD Operations
-XML Views & Controllers
-Data Binding
-Expression Binding
-Routing & Navigation
-Responsive SAPUI5 Controls
-Tables & Forms
-Fragments & Dialogs
-DatePicker & Select Controls
-ObjectStatus & NumericContent
-Search & Filtering
-Form Validation
-MessageToast & MessageBox
-Busy Indicator
-SAPUI5 Mock OData Service
-Custom CSS / Fiori-style UI
+---
 
-🎯 Project Highlights
-Built an end-to-end SAPUI5 leave management workflow
-Integrated the frontend with an OData V2 service
-Implemented employee and manager workflows
-Implemented OData-based create and update operations
-Designed a responsive SAP Fiori-style enterprise UI
-Used Mock OData Service for backend simulation
-Implemented validation, confirmation and error-handling patterns
+## 📚 SAPUI5 Concepts Demonstrated
 
-🔮 Future Scope
-Integration with a real SAP ABAP OData service
-SAP Fiori Launchpad deployment
-Real authentication and authorization
-Role-based backend access
-Leave balance management
-Email / notification integration
+- MVC Architecture
+- OData V2 Integration
+- OData CRUD Operations
+- XML Views & Controllers
+- Data Binding
+- Expression Binding
+- Routing & Navigation
+- Responsive SAPUI5 Controls
+- Tables & Forms
+- Fragments & Dialogs
+- DatePicker & Select Controls
+- ObjectStatus & NumericContent
+- Search & Filtering
+- Form Validation
+- MessageToast & MessageBox
+- Busy Indicator
+- SAPUI5 Mock OData Service
+- Custom CSS / Fiori-style UI
 
-👩‍💻 Developer
-Devyani Patil
+---
+
+## 🎯 Project Highlights
+
+- Built an end-to-end SAPUI5 leave management workflow
+- Integrated the frontend with an OData V2 service
+- Implemented employee and manager workflows
+- Implemented OData-based create and update operations
+- Designed a responsive SAP Fiori-style enterprise UI
+- Used Mock OData Service for backend simulation
+- Implemented validation, confirmation and error-handling patterns
+
+---
+
+## 🔮 Future Scope
+
+- Integration with a real SAP ABAP OData service
+- SAP Fiori Launchpad deployment
+- Real authentication and authorization
+- Role-based backend access
+- Leave balance management
+- Email / notification integration
+
+---
+
+## 👩‍💻 Developer
+
+**Devyani Patil**
 SAPUI5 / SAP Fiori Developer
