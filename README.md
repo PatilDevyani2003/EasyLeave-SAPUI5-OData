@@ -1,121 +1,183 @@
-# EasyLeave - SAPUI5 Leave Management System
+# EasyLeave – SAPUI5 Leave Management System
 
-EasyLeave is a Leave Management System developed using **SAPUI5** following the **MVC architecture** and integrated with **OData V2**. This project is being built to simulate a real-world SAP Fiori application and to learn enterprise SAPUI5 development concepts.
+EasyLeave is an enterprise-style **SAPUI5 / SAP Fiori Leave Management application** built using **MVC architecture** and integrated with an **OData V2 service**.
+
+The application simulates a real-world employee leave workflow where employees can submit and manage leave requests, while managers can review, approve, or reject requests.
+
+---
+
+## 📸 Application Preview
+
+### Dashboard
+
+KPI-based dashboard showing total, pending, approved and rejected leaves along with the latest five leave requests.
+
+![EasyLeave Dashboard](screenshots/dashboard.png)
+
+### My Leaves
+
+Employee-specific leave management with search, status filtering, edit and cancellation of pending requests.
+
+![My Leaves](screenshots/my-leaves.png)
+
+### Apply Leave
+
+Leave application form with validation, date selection and OData-based leave creation.
+
+![Apply Leave](screenshots/apply-leave.png)
+
+### Manager Approval
+
+Manager view for reviewing employee leave requests and approving or rejecting pending requests.
+
+![Manager Approval](screenshots/manager-approval.png)
 
 ---
 
 ## 🚀 Tech Stack
 
-- SAPUI5
-- SAP Fiori
-- JavaScript (ES6)
-- XML Views
-- MVC Architecture
-- OData V2
-- Mock OData Middleware (`@sap-ux/ui5-middleware-fe-mockserver`)
-- JSON (Mock Data)
+- **SAPUI5**
+- **SAP Fiori**
+- **JavaScript (ES6)**
+- **XML Views**
+- **MVC Architecture**
+- **OData V2**
+- **SAPUI5 Mock Server**
+- **JSON Mock Data**
+- **CSS3**
+- **Git & GitHub**
 
 ---
 
-## 📂 Project Structure
+## ✨ Key Features
 
-```
-webapp/
-│── controller/
-│── view/
-│── model/
-│── localService/
-│   ├── metadata.xml
-│   └── mockdata/
-├── Component.js
-├── manifest.json
-```
+### Employee
 
----
+- Apply for leave
+- View employee-specific leave records
+- Search and filter leaves
+- Edit pending leave requests
+- Cancel pending leave requests
+- View cancelled leaves
+- Form and date validation
+- Leave status visualization
 
-## ✅ Features Implemented
+### Manager
 
-- SAPUI5 MVC Project Structure
-- XML Views & Controllers
-- Routing Configuration
-- OData V2 Model Configuration
-- Mock OData Service Integration
-- Entity & EntitySet Definition
-- Mock Data using `metadata.xml` and `LeaveSet.json`
-- Responsive SAPUI5 Application Setup
+- View all employee leave requests
+- View Employee ID, Leave ID, leave type, dates and reason
+- Approve or reject pending requests
+- Confirmation before approval/rejection
+- OData-based status updates
 
----
+### Dashboard
 
-## 🚧 Features Under Development
-
-- Read Data using OData (`read()`)
-- Create Leave Request
-- Update Leave Request
-- Delete Leave Request
-- Search & Filter
-- Sorting
-- Dialog Fragments
-- Formatter Functions
-- Busy Indicator
-- Manager Approval Workflow
-- Dashboard & KPIs
+- Total Leaves KPI
+- Pending Leaves KPI
+- Approved Leaves KPI
+- Rejected Leaves KPI
+- Latest five leave requests
+- Responsive Fiori-style UI
+- Custom IT-blue theme
 
 ---
 
-## ▶️ Run the Project
+## 🔌 OData V2 Integration
 
-### Install Dependencies
+EasyLeave uses an **OData V2 Model** for communication between the SAPUI5 frontend and the leave management service.
 
-```bash
+Implemented OData operations:
+
+```text
+READ     → Retrieve leave records
+CREATE   → Submit new leave requests
+UPDATE   → Edit, approve and reject leave requests
+
+
+## 🧪 Mock OData Service
+
+For local development, EasyLeave uses the **SAPUI5 Mock Server** to simulate the backend OData service.
+
+The mock service uses:
+
+```text
+webapp/localService/metadata.xml
+webapp/localService/mockdata/LeaveSet.json
+
+Mock OData Flow
+SAPUI5 Application
+        ↓
+    OData V2 Model
+        ↓
+   Mock OData Server
+        ↓
+ metadata.xml + LeaveSet.json
+ 
+▶️ Run Locally
+Clone the Repository
+git clone https://github.com/PatilDevyani2003/EasyLeave-SAPUI5-OData.git
+Navigate to the Project
+cd EasyLeave-SAPUI5-OData
+Install Dependencies
 npm install
-```
-
-### Run Application
-
-```bash
+Start the Application
 npm start
-```
-
-### Run with Mock OData Service
-
-```bash
+Run with Mock OData Service
 npm run start-mock
-```
 
----
+The Mock Server allows the application to run locally without requiring a real SAP backend.
 
-## 📖 Learning Objectives
+🔄 Application Workflow
+Employee
+   │
+   ├── Apply Leave
+   │       ↓
+   │   Pending Request
+   │       ↓
+   └── My Leaves
+           │
+           ↓
+        Manager
+        ├── Approve
+        └── Reject
 
-This project is focused on learning:
+📚 SAPUI5 Concepts Demonstrated
+MVC Architecture
+OData V2 Integration
+OData CRUD Operations
+XML Views & Controllers
+Data Binding
+Expression Binding
+Routing & Navigation
+Responsive SAPUI5 Controls
+Tables & Forms
+Fragments & Dialogs
+DatePicker & Select Controls
+ObjectStatus & NumericContent
+Search & Filtering
+Form Validation
+MessageToast & MessageBox
+Busy Indicator
+SAPUI5 Mock OData Service
+Custom CSS / Fiori-style UI
 
-- SAPUI5 & SAP Fiori Development
-- OData V2 Integration
-- Enterprise MVC Architecture
-- Data Binding
-- CRUD Operations
-- Fragments & Dialogs
-- Routing
-- Formatter
-- SAPUI5 Best Practices
+🎯 Project Highlights
+Built an end-to-end SAPUI5 leave management workflow
+Integrated the frontend with an OData V2 service
+Implemented employee and manager workflows
+Implemented OData-based create and update operations
+Designed a responsive SAP Fiori-style enterprise UI
+Used Mock OData Service for backend simulation
+Implemented validation, confirmation and error-handling patterns
 
----
+🔮 Future Scope
+Integration with a real SAP ABAP OData service
+SAP Fiori Launchpad deployment
+Real authentication and authorization
+Role-based backend access
+Leave balance management
+Email / notification integration
 
-## 📌 Future Scope
-
-- Complete OData CRUD Operations
-- Leave Approval Workflow
-- Employee & Manager Modules
-- Dashboard with Analytics
-- Value Help Dialog
-- Form Validation
-- Integration with Real SAP ABAP OData Service
-
----
-
-## 👩‍💻 Developer
-
-**Devyani Patil**
-
+👩‍💻 Developer
+Devyani Patil
 SAPUI5 / SAP Fiori Developer
-
-GitHub: https://github.com/PatilDevyani2003

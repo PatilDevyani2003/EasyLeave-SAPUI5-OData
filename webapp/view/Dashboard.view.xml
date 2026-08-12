@@ -6,120 +6,201 @@
 
     <Page id="page" title="{i18n>title}">
 
-   <content>
+        <content>
 
-    
-    <!-- Dashboard KPI Cards -->
-    <l:Grid
-        id="idDashboardGrid"
-        class="dashboardGrid sapUiResponsiveMargin"
-        defaultSpan="XL3 L3 M6 S12"
-        hSpacing="1"
-        vSpacing="1">
 
-        <!-- Total Leaves -->
-        <GenericTile
-            id="idTotalLeavesTile"
-            class="dashboardTile"
-            header="Total Leaves"
-            subheader="0"
-            press=".onTotalLeavesPress"/>
+            <!-- Dashboard KPI Cards -->
+            <l:Grid
+                id="idDashboardGrid"
+                class="dashboardGrid sapUiResponsiveMargin"
+                defaultSpan="XL3 L3 M6 S12"
+                hSpacing="1"
+                vSpacing="1">
 
-        <!-- Pending Leaves -->
-        <GenericTile
-            id="idPendingLeavesTile"
-            class="dashboardTile"
-            header="Pending"
-            subheader="0"
-            press=".onPendingLeavesPress"/>
+                <!-- Total Leaves -->
+                <GenericTile
+                    id="idTotalLeavesTile"
+                    class="dashboardTile totalLeavesTile"
+                    header="Total Leaves"
+                    press=".onTotalLeavesPress">
 
-        <!-- Approved Leaves -->
-        <GenericTile
-            id="idApprovedLeavesTile"
-            class="dashboardTile"
-            header="Approved"
-            subheader="0"
-            press=".onApprovedLeavesPress"/>
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    id="idTotalLeavesNumber"
+                                    value="0"
+                                    valueColor="Neutral" />
+                            </content>
+                        </TileContent>
+                    </tileContent>
 
-        <!-- Rejected Leaves -->
-        <GenericTile
-            id="idRejectedLeavesTile"
-            class="dashboardTile"
-            header="Rejected"
-            subheader="0"
-            press=".onRejectedLeavesPress"/>
+                </GenericTile>
 
-    </l:Grid>
+                <!-- Pending Leaves -->
+                <GenericTile
+                    id="idPendingLeavesTile"
+                    class="dashboardTile pendingLeavesTile"
+                    header="Pending"
+                    press=".onPendingLeavesPress">
 
-    <!-- Recent Leave Requests -->
-<VBox
-    id="idRecentLeaveSection"
-    class="sapUiLargeMarginTop">
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    id="idPendingLeavesNumber"
+                                    value="0"
+                                    valueColor="Critical" />
+                            </content>
+                        </TileContent>
+                    </tileContent>
 
-    <Title
-        id="idRecentLeaveTitle"
-        text="Recent Leave Requests"
-        level="H3"
-        class="sapUiSmallMarginBottom"/>
+                </GenericTile>
 
-    <Table
-        id="idRecentLeaveTable"
-        class="dashboardTable"
-        items="{/LeaveSet}"
-        growing="true"
-        growingThreshold="5">
+                <!-- Approved Leaves -->
+                <GenericTile
+                    id="idApprovedLeavesTile"
+                    class="dashboardTile approvedLeavesTile"
+                    header="Approved"
+                    press=".onApprovedLeavesPress">
 
-        <columns>
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    id="idApprovedLeavesNumber"
+                                    value="0"
+                                    valueColor="Good" />
+                            </content>
+                        </TileContent>
+                    </tileContent>
 
-            <Column id="idColLeaveId">
-                <Text text="Leave ID"/>
-            </Column>
+                </GenericTile>
 
-            <Column id="idColEmployee">
-                <Text text="Employee"/>
-            </Column>
+                <!-- Rejected Leaves -->
+                <GenericTile
+                    id="idRejectedLeavesTile"
+                    class="dashboardTile rejectedLeavesTile"
+                    header="Rejected"
+                    press=".onRejectedLeavesPress">
 
-            <Column id="idColLeaveType">
-                <Text text="Leave Type"/>
-            </Column>
+                    <tileContent>
+                        <TileContent>
+                            <content>
+                                <NumericContent
+                                    id="idRejectedLeavesNumber"
+                                    value="0"
+                                    valueColor="Error" />
+                            </content>
+                        </TileContent>
+                    </tileContent>
 
-            <Column id="idColStatus">
-                <Text text="Status"/>
-            </Column>
+                </GenericTile>
 
-        </columns>
+            </l:Grid>
 
-        <items>
+            <!-- Recent Leave Requests -->
+            <VBox
+                id="idRecentLeaveSection"
+                class="sapUiLargeMarginTop">
 
-            <ColumnListItem
-                type="Navigation"
-                press=".onLeavePress">
+                <Title
+                    id="idRecentLeaveTitle"
+                    text="Recent Leave Requests"
+                    level="H3"
+                    class="sapUiSmallMarginBottom" />
 
-                <cells>
+                <Table
+                    id="idRecentLeaveTable"
+                    class="dashboardTable"
+                    items="{
+        path: '/LeaveSet',
+        sorter: {
+            path: 'LeaveId',
+            descending: true
+        }
+    }"
+                    growing="true"
+                    growingThreshold="5">
 
-                    <Text text="{LeaveId}"/>
+                    <columns>
 
-                    <Text text="{EmployeeName}"/>
+                        <Column id="idColLeaveId">
+                            <Text text="Leave ID" />
+                        </Column>
 
-                    <Text text="{LeaveType}"/>
+                        <Column id="idColEmployee">
+                            <Text text="Employee" />
+                        </Column>
 
-                    <ObjectStatus
-                        text="{Status}"
-                        state="{= ${Status} === 'Approved' ? 'Success'
-                              : ${Status} === 'Rejected' ? 'Error'
-                              : 'Warning' }"/>
+                        <Column id="idColLeaveType">
+                            <Text text="Leave Type" />
+                        </Column>
 
-                </cells>
+                        <Column id="idColFromDate">
+                            <Text text="From Date" />
+                        </Column>
 
-            </ColumnListItem>
+                        <Column id="idColToDate">
+                            <Text text="To Date" />
+                        </Column>
 
-        </items>
+                        <Column id="idColStatus">
+                            <Text text="Status" />
+                        </Column>
 
-    </Table>
+                    </columns>
 
-</VBox>
+                    <items>
 
-    </content>
+                        <ColumnListItem
+                            type="Navigation"
+                            press=".onLeavePress">
+
+                            <cells>
+
+                                <Text text="{LeaveId}" />
+
+                                <Text text="{EmployeeName}" />
+
+                                <Text text="{LeaveType}" />
+
+                                <Text
+                                    text="{
+            path: 'FromDate',
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {
+                pattern: 'dd MMM yyyy'
+            }
+        }" />
+
+                                <Text
+                                    text="{
+            path: 'ToDate',
+            type: 'sap.ui.model.type.Date',
+            formatOptions: {
+                pattern: 'dd MMM yyyy'
+            }
+        }" />
+
+                                <ObjectStatus
+                                    text="{Status}"
+                                    state="{= ${Status} === 'Approved' ? 'Success'
+              : ${Status} === 'Rejected' ? 'Error'
+              : ${Status} === 'Cancelled' ? 'None'
+              : 'Warning' }" />
+
+                            </cells>
+
+                        </ColumnListItem>
+
+                    </items>
+
+                </Table>
+
+            </VBox>
+
+        </content>
     </Page>
 
 </mvc:View>

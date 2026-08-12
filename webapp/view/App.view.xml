@@ -9,25 +9,28 @@
 
         <tnt:header>
 
-            <OverflowToolbar>
+            <OverflowToolbar class="easyLeaveHeader">
+
 
                 <Button
-    id="idSideNavToggle"
-    icon="sap-icon://menu2"
-    type="Transparent"
-    press=".onSideNavToggle"/>
+                    id="idSideNavToggle"
+                    icon="sap-icon://menu2"
+                    type="Transparent"
+                    press=".onSideNavToggle" />
 
-                <Title text="EasyLeave"/>
+                <Title
+                    text="EasyLeave"
+                    class="easyLeaveTitle" />
 
-                <ToolbarSpacer/>
+                <ToolbarSpacer />
 
                 <Button
                     icon="sap-icon://bell"
-                    type="Transparent"/>
+                    type="Transparent" />
 
                 <Avatar
                     displayShape="Circle"
-                    initials="DP"/>
+                    initials="DP" />
 
             </OverflowToolbar>
 
@@ -36,31 +39,33 @@
         <tnt:sideContent>
 
             <tnt:SideNavigation
-            itemSelect=".onItemSelect">
+                id="idSideNavigation"
+                class="easyLeaveSideNavigation"
+                itemSelect=".onItemSelect">
 
                 <tnt:NavigationList>
 
                     <tnt:NavigationListItem
-                     key="dashboard"
-                     text="Dashboard"
-                     icon="sap-icon://home"/>
+                        key="dashboard"
+                        text="Dashboard"
+                        icon="sap-icon://home" />
 
                     <tnt:NavigationListItem
-                     id="idMyLeavesNav"
-                     key="myLeaves"
-                     text="My Leaves"
-                     icon="sap-icon://calendar"/>
+                        id="idMyLeavesNav"
+                        key="myLeaves"
+                        text="My Leaves"
+                        icon="sap-icon://calendar" />
 
                     <tnt:NavigationListItem
-                     id="idApplyLeaveNav"
-                     key="applyLeave"
-                     text="Apply Leave"
-                     icon="sap-icon://add"/>
+                        id="idApplyLeaveNav"
+                        key="applyLeave"
+                        text="Apply Leave"
+                        icon="sap-icon://add" />
                     <tnt:NavigationListItem
-                     id="idManagerNav"
-                     key="manager"
-                     text="Manager"
-                     icon="sap-icon://employee"/>
+                        id="idManagerNav"
+                        key="manager"
+                        text="Manager"
+                        icon="sap-icon://employee" />
 
                 </tnt:NavigationList>
 
@@ -70,7 +75,7 @@
 
         <tnt:mainContents>
 
-            <App id="app"/>
+            <App id="app" />
 
         </tnt:mainContents>
 

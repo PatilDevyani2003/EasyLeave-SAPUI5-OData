@@ -2,16 +2,16 @@ sap.ui.define(
   [
     "sap/ui/core/mvc/Controller",
     "sap/m/MessageToast",
-
+    "sap/m/MessageBox"
   ],
-  (Controller, MessageToast) => {
-
+  (Controller, MessageToast, MessageBox) => {
     "use strict";
 
     return Controller.extend(
       "com.devyani.easyleave.controller.Manager",
       {
 
+        // Approve Leave
         onApproveLeave(oEvent) {
 
           var oContext = oEvent
@@ -20,39 +20,38 @@ sap.ui.define(
 
           var oLeave = oContext.getObject();
 
-          var oModel = this
-            .getOwnerComponent()
-            .getModel();
-
-          oModel.update(
-            "/LeaveSet(" + oLeave.LeaveId + ")",
+          MessageBox.confirm(
+            "Are you sure you want to approve Leave " +
+            oLeave.LeaveId +
+            "?",
             {
-              Status: "Approved"
-            },
-            {
-              success: function () {
+              title: "Approve Leave",
 
-                MessageToast.show(
-                  "Leave " +
-                  oLeave.LeaveId +
-                  " approved successfully"
+              actions: [
+                MessageBox.Action.CANCEL,
+                MessageBox.Action.OK
+              ],
+
+              emphasizedAction: MessageBox.Action.OK,
+
+              onClose: function (sAction) {
+
+                if (sAction !== MessageBox.Action.OK) {
+                  return;
+                }
+
+                this._updateLeaveStatus(
+                  oLeave,
+                  "Approved"
                 );
 
-                oModel.refresh(true);
-
-              },
-
-              error: function (oError) {
-
-                console.error(
-                  "Leave approval failed",
-                  oError
-                );
-
-              }
+              }.bind(this)
             }
           );
         },
+
+
+        // Reject Leave
         onRejectLeave(oEvent) {
 
           var oContext = oEvent
@@ -61,6 +60,40 @@ sap.ui.define(
 
           var oLeave = oContext.getObject();
 
+          MessageBox.confirm(
+            "Are you sure you want to reject Leave " +
+            oLeave.LeaveId +
+            "?",
+            {
+              title: "Reject Leave",
+
+              actions: [
+                MessageBox.Action.CANCEL,
+                MessageBox.Action.OK
+              ],
+
+              emphasizedAction: MessageBox.Action.OK,
+
+              onClose: function (sAction) {
+
+                if (sAction !== MessageBox.Action.OK) {
+                  return;
+                }
+
+                this._updateLeaveStatus(
+                  oLeave,
+                  "Rejected"
+                );
+
+              }.bind(this)
+            }
+          );
+        },
+
+
+        // Update Leave Status
+        _updateLeaveStatus(oLeave, sStatus) {
+
           var oModel = this
             .getOwnerComponent()
             .getModel();
@@ -68,7 +101,7 @@ sap.ui.define(
           oModel.update(
             "/LeaveSet(" + oLeave.LeaveId + ")",
             {
-              Status: "Rejected"
+              Status: sStatus
             },
             {
               success: function () {
@@ -76,18 +109,20 @@ sap.ui.define(
                 MessageToast.show(
                   "Leave " +
                   oLeave.LeaveId +
-                  " rejected successfully"
+                  " " +
+                  sStatus.toLowerCase() +
+                  " successfully"
                 );
 
                 oModel.refresh(true);
-
               },
 
-              error: function (oError) {
+              error: function () {
 
-                console.error(
-                  "Leave rejection failed",
-                  oError
+                MessageBox.error(
+                  "Unable to update Leave " +
+                  oLeave.LeaveId +
+                  ". Please try again."
                 );
 
               }

@@ -13,7 +13,7 @@
             <!-- Search + Status Filter -->
             <Toolbar
                 id="idLeaveFilterToolbar"
-                class="sapUiSmallMarginBottom">
+                class="myLeavesToolbar sapUiSmallMarginBottom">
 
                 <SearchField
                     id="idLeaveSearch"
@@ -61,6 +61,7 @@
             <!-- Active Leaves -->
             <Table
                 id="idMyLeavesTable"
+                class="myLeavesTable"
                 items="{
         path: '/LeaveSet',
         filters: [
@@ -146,6 +147,7 @@
                                 <!-- Edit only Pending -->
                                 <Button
                                     id="idEditLeaveBtn"
+                                    class="editLeaveButton"
                                     icon="sap-icon://edit"
                                     visible="{= ${Status} === 'Pending' }"
                                     type="Transparent"
@@ -155,6 +157,7 @@
                                 <!-- Cancel only Pending -->
                                 <Button
                                     id="idCancelLeaveBtn"
+                                     class="cancelLeaveButton"
                                     icon="sap-icon://sys-cancel"
                                     visible="{= ${Status} === 'Pending' }"
                                     type="Transparent"
@@ -177,11 +180,12 @@
                 id="idCancelledLeavesTitle"
                 text="Cancelled Leaves"
                 level="H3"
-                class="sapUiMediumMarginTop sapUiSmallMarginBottom" />
+                class="sapUiMediumMarginTop sapUiSmallMarginBottom cancelledLeavesTitle" />
 
 
             <Table
                 id="idCancelledLeavesTable"
+                 class="cancelledLeavesTable"
                 items="{
                     path: '/LeaveSet',
                     filters: [

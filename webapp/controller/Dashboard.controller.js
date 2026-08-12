@@ -35,17 +35,13 @@ sap.ui.define(
               }
             });
 
-            this.byId("idTotalLeavesTile").setSubheader(iTotal.toString());
+            this.byId("idTotalLeavesNumber").setValue(iTotal.toString());
 
-            this.byId("idPendingLeavesTile").setSubheader(iPending.toString());
+            this.byId("idPendingLeavesNumber").setValue(iPending.toString());
 
-            this.byId("idApprovedLeavesTile").setSubheader(
-              iApproved.toString(),
-            );
+            this.byId("idApprovedLeavesNumber").setValue(iApproved.toString());
 
-            this.byId("idRejectedLeavesTile").setSubheader(
-              iRejected.toString(),
-            );
+            this.byId("idRejectedLeavesNumber").setValue(iRejected.toString());
           }.bind(this),
 
           error: function (oError) {

@@ -11,6 +11,7 @@
 
             <Table
                 id="idManagerTable"
+                class="managerTable"
                 items="{/LeaveSet}"
                 growing="true"
                 growingThreshold="10">
@@ -20,12 +21,10 @@
                     <Toolbar>
 
                         <Title
-                            text="Leave Requests" />
+                            text="All Employee Requests" />
 
                         <ToolbarSpacer />
 
-                        <Text
-                            text="All Employee Requests" />
 
                     </Toolbar>
 
@@ -116,6 +115,7 @@
 
                                 <Button
                                     icon="sap-icon://accept"
+                                     class="approveLeaveButton"
                                     type="Transparent"
                                     tooltip="Approve"
                                     visible="{= ${Status} === 'Pending' }"
@@ -123,6 +123,7 @@
 
                                 <Button
                                     icon="sap-icon://decline"
+                                     class="rejectLeaveButton"
                                     type="Transparent"
                                     tooltip="Reject"
                                     visible="{= ${Status} === 'Pending' }"

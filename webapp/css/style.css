@@ -1,18 +1,575 @@
 /* ==============================
    EasyLeave Dashboard
+   IT Blue Theme
 ============================== */
 
-.dashboardGrid{
-    margin-top:1rem;
+.dashboardGrid {
+    margin-top: 1rem;
 }
 
-.dashboardTile{
-    min-height:8rem;
-    cursor:pointer;
-    border-radius:12px;
-    transition:0.2s ease-in-out;
+
+/* ==============================
+   EasyLeave KPI Cards
+   IT Blue Theme
+============================== */
+
+.dashboardTile {
+    min-height: 8rem !important;
+    cursor: pointer !important;
+
+    border: 1px solid #CFE2FF !important;
+    border-radius: 14px !important;
+
+    box-shadow:
+        0 4px 12px rgba(24, 119, 242, 0.10) !important;
+
+    transition:
+        transform 0.2s ease-in-out,
+        box-shadow 0.2s ease-in-out;
 }
 
-.dashboardTable{
-    border-radius:12px;
+
+/* ==============================
+   Card Hover
+============================== */
+
+.dashboardTile:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 18px rgba(24, 119, 242, 0.18) !important;
+}
+
+
+/* ==============================
+   Blue Shades for Cards
+============================== */
+
+#idTotalLeavesTile {
+    background: linear-gradient(135deg,
+            #FFFFFF 0%,
+            #EAF3FF 100%) !important;
+
+    border-top: 5px solid #1877F2 !important;
+}
+
+
+#idPendingLeavesTile {
+    background: linear-gradient(135deg,
+            #FFFFFF 0%,
+            #EEF6FF 100%) !important;
+
+    border-top: 5px solid #3B82F6 !important;
+}
+
+
+#idApprovedLeavesTile {
+    background: linear-gradient(135deg,
+            #FFFFFF 0%,
+            #E8F2FF 100%) !important;
+
+    border-top: 5px solid #0A66C2 !important;
+}
+
+
+#idRejectedLeavesTile {
+    background: linear-gradient(135deg,
+            #FFFFFF 0%,
+            #F2F7FF 100%) !important;
+
+    border-top: 5px solid #60A5FA !important;
+}
+
+
+/* ==============================
+   Tile Names
+============================== */
+
+#idTotalLeavesTile .sapMGTHdrTxt,
+#idPendingLeavesTile .sapMGTHdrTxt,
+#idApprovedLeavesTile .sapMGTHdrTxt,
+#idRejectedLeavesTile .sapMGTHdrTxt {
+    color: #123B66 !important;
+
+    font-size: 1.15rem !important;
+
+    font-weight: 700 !important;
+}
+
+
+/* ==============================
+   Numeric Content
+============================== */
+
+#idTotalLeavesTile .sapMNC,
+#idPendingLeavesTile .sapMNC,
+#idApprovedLeavesTile .sapMNC,
+#idRejectedLeavesTile .sapMNC {
+    width: 100% !important;
+}
+
+
+/* ==============================
+   Large KPI Numbers
+============================== */
+
+/*
+   NumericContent controls the
+   number color through valueColor
+   in the XML.
+
+   Therefore we only change
+   size here.
+*/
+
+#idTotalLeavesTile .sapMNCValueScr,
+#idPendingLeavesTile .sapMNCValueScr,
+#idApprovedLeavesTile .sapMNCValueScr,
+#idRejectedLeavesTile .sapMNCValueScr {
+    font-size: 2.4rem !important;
+    line-height: 2.8rem !important;
+
+    font-weight: 700 !important;
+}
+
+
+/* Numeric value itself */
+
+#idTotalLeavesTile .sapMNCValue,
+#idPendingLeavesTile .sapMNCValue,
+#idApprovedLeavesTile .sapMNCValue,
+#idRejectedLeavesTile .sapMNCValue {
+    font-size: 2.4rem !important;
+    font-weight: 700 !important;
+}
+
+/* ==============================
+   Dashboard Table
+============================== */
+
+.dashboardTable {
+    margin-top: 1rem;
+
+    border-radius: 12px;
+    border: 1px solid #CFE2FF;
+
+    background-color: #F5F9FF;
+
+    box-shadow: 0 2px 8px rgba(24, 119, 242, 0.08);
+}
+
+
+/* Dashboard Table Header */
+
+.dashboardTable .sapMListTblHeaderCell {
+    background-color: #EAF3FF;
+    border-bottom: 1px solid #CFE2FF;
+}
+
+.dashboardTable .sapMListTblHeaderCell .sapMText {
+    font-weight: 600;
+    color: #123B66;
+}
+
+
+/* Dashboard Table Rows */
+
+.dashboardTable .sapMListTblRow {
+    border-bottom: 1px solid #E2EDFA;
+}
+
+.dashboardTable .sapMListTblRow:hover {
+    background-color: #DCEBFF;
+}
+
+
+/* ==============================
+   EasyLeave App Shell
+   IT Blue Theme
+============================== */
+
+
+/* Header */
+
+.easyLeaveHeader {
+    height: 3.5rem;
+    padding: 0 1rem;
+
+    background-color: #FFFFFF;
+
+    border-bottom: 1px solid #CFE2FF;
+
+    box-shadow: 0 1px 5px rgba(24, 119, 242, 0.10);
+}
+
+
+/* EasyLeave Title */
+
+.easyLeaveTitle {
+    color: #0A66C2;
+    font-weight: 700;
+    margin-left: 0.5rem;
+}
+
+
+/* Side Navigation */
+
+.easyLeaveSideNavigation {
+    border-right: 1px solid #CFE2FF;
+}
+
+
+/* Navigation Items */
+
+.easyLeaveSideNavigation .sapTntNavLIItem {
+    margin: 0.2rem 0.5rem;
+    border-radius: 0.5rem;
+}
+
+
+/* Navigation Hover */
+
+.easyLeaveSideNavigation .sapTntNavLIItem:hover {
+    background-color: #EAF3FF;
+}
+
+
+/* Selected Navigation Item */
+
+.easyLeaveSideNavigation .sapTntNavLIItemSelected {
+    background-color: #DCEBFF;
+    border-radius: 0.5rem;
+}
+
+
+/* Selected Navigation Text and Icon */
+
+.easyLeaveSideNavigation .sapTntNavLIItemSelected .sapTntNavLIText,
+
+.easyLeaveSideNavigation .sapTntNavLIItemSelected .sapUiIcon {
+    color: #0A66C2;
+}
+
+
+/* ==============================
+   My Leaves
+   IT Blue Theme
+============================== */
+
+
+/* Filter Toolbar */
+
+.myLeavesToolbar {
+    background-color: #F5F9FF;
+    border: 1px solid #CFE2FF;
+    border-radius: 10px;
+    padding: 0.25rem 0.75rem;
+
+    box-shadow: 0 2px 6px rgba(24, 119, 242, 0.06);
+}
+
+
+/* Search Field */
+
+.myLeavesToolbar .sapMSF {
+    border-radius: 8px;
+}
+
+
+/* Status Label */
+
+.myLeavesToolbar .sapMLabel {
+    color: #123B66;
+    font-weight: 600;
+}
+
+
+/* Status Select */
+
+.myLeavesToolbar .sapMSlt {
+    border-radius: 8px;
+}
+
+
+/* ==============================
+   My Leaves Table
+============================== */
+
+.myLeavesTable {
+    margin-top: 0.5rem;
+
+    border-radius: 12px;
+    border: 1px solid #CFE2FF;
+
+    background-color: #F8FBFE;
+
+    box-shadow: 0 2px 8px rgba(24, 119, 242, 0.07);
+}
+
+
+/* Table Header */
+
+.myLeavesTable .sapMListTblHeaderCell {
+    background-color: #EAF3FF;
+    border-bottom: 1px solid #CFE2FF;
+}
+
+.myLeavesTable .sapMListTblHeaderCell .sapMText {
+    color: #123B66;
+    font-weight: 600;
+}
+
+
+/* Table Rows */
+
+.myLeavesTable .sapMListTblRow {
+    border-bottom: 1px solid #E2EDFA;
+}
+
+.myLeavesTable .sapMListTblRow:hover {
+    background-color: #F0F7FF;
+}
+
+
+/* ==============================
+   My Leaves Actions
+============================== */
+
+.myLeavesTable .sapMBtn {
+    border-radius: 8px;
+}
+
+
+/* Edit Button */
+
+.myLeavesTable .editLeaveButton .sapUiIcon {
+    color: #2563A6;
+}
+
+
+/* Cancel Button */
+
+.myLeavesTable .cancelLeaveButton .sapUiIcon {
+    color: #D64545;
+}
+
+
+/* Edit Hover */
+
+.myLeavesTable .editLeaveButton:hover {
+    background-color: #E7F2FC;
+}
+
+
+/* Cancel Hover */
+
+.myLeavesTable .cancelLeaveButton:hover {
+    background-color: #FDECEC;
+}
+
+
+/* ==============================
+   Cancelled Leaves
+============================== */
+
+.cancelledLeavesTitle {
+    color: #1F4E79;
+    font-weight: 600;
+}
+
+
+/* Cancelled Leaves Table */
+
+.cancelledLeavesTable {
+    margin-top: 0.5rem;
+
+    border-radius: 12px;
+    border: 1px solid #D5E5F5;
+
+    background-color: #F8FBFE;
+
+    box-shadow: 0 2px 8px rgba(24, 119, 242, 0.05);
+}
+
+
+/* Table Header */
+
+.cancelledLeavesTable .sapMListTblHeaderCell {
+    background-color: #EAF3FF;
+    border-bottom: 1px solid #D5E5F5;
+}
+
+.cancelledLeavesTable .sapMListTblHeaderCell .sapMText {
+    color: #1F4E79;
+    font-weight: 600;
+}
+
+
+/* Table Rows */
+
+.cancelledLeavesTable .sapMListTblRow {
+    border-bottom: 1px solid #E5EEF7;
+}
+
+.cancelledLeavesTable .sapMListTblRow:hover {
+    background-color: #F0F7FF;
+}
+
+
+/* ==============================
+   Apply Leave
+============================== */
+
+.applyLeavePanel {
+    border: 1px solid #CFE2FF;
+    border-radius: 12px;
+
+    background-color: #F8FBFE;
+
+    box-shadow: 0 3px 10px rgba(24, 119, 242, 0.08);
+}
+
+
+/* Panel Header */
+
+.applyLeavePanel .sapMPanelHdr {
+    background-color: #EAF3FF;
+    color: #1F4E79;
+
+    font-weight: 600;
+
+    border-bottom: 1px solid #CFE2FF;
+}
+
+
+/* Form Labels */
+
+.applyLeavePanel .sapMLabel {
+    color: #123B66;
+    font-weight: 600;
+}
+
+
+/* Inputs */
+
+.applyLeavePanel .sapMInputBase,
+.applyLeavePanel .sapMSlt,
+.applyLeavePanel .sapMTextArea {
+    border-radius: 8px;
+}
+
+
+/* Submit Button */
+
+.applyLeavePanel #idSubmitLeaveBtn {
+    background-color: #1877F2;
+    border-color: #1877F2;
+
+    color: #FFFFFF;
+
+    border-radius: 8px;
+}
+
+
+/* Submit Hover */
+
+.applyLeavePanel #idSubmitLeaveBtn:hover {
+    background-color: #0A66C2;
+    border-color: #0A66C2;
+}
+
+
+/* Clear Button */
+
+.applyLeavePanel #idClearLeaveBtn {
+    color: #2563A6;
+    border-radius: 8px;
+}
+
+
+/* Clear Hover */
+
+.applyLeavePanel #idClearLeaveBtn:hover {
+    background-color: #E7F2FC;
+}
+
+
+/* ==============================
+   Manager Approval
+============================== */
+
+.managerTable {
+    margin-top: 0.5rem;
+
+    border-radius: 12px;
+    border: 1px solid #CFE2FF;
+
+    background-color: #F8FBFE;
+
+    box-shadow: 0 2px 8px rgba(24, 119, 242, 0.07);
+}
+
+
+/* Manager Table Header */
+
+.managerTable .sapMListTblHeaderCell {
+    background-color: #EAF3FF;
+    border-bottom: 1px solid #CFE2FF;
+}
+
+.managerTable .sapMListTblHeaderCell .sapMText {
+    color: #123B66;
+    font-weight: 600;
+}
+
+
+/* Manager Table Rows */
+
+.managerTable .sapMListTblRow {
+    border-bottom: 1px solid #E2EDFA;
+}
+
+.managerTable .sapMListTblRow:hover {
+    background-color: #F0F7FF;
+}
+
+
+/* Employee ID */
+
+.managerTable .sapMListTblCell:nth-child(2) .sapMText {
+    color: #2563A6;
+    font-weight: 600;
+}
+
+
+/* ==============================
+   Manager Actions
+============================== */
+
+
+/* Approve */
+
+.managerTable .approveLeaveButton .sapUiIcon {
+    color: #16A34A;
+}
+
+
+/* Reject */
+
+.managerTable .rejectLeaveButton .sapUiIcon {
+    color: #DC2626;
+}
+
+
+/* Approve Hover */
+
+.managerTable .approveLeaveButton:hover {
+    background-color: #EAF8EE;
+}
+
+
+/* Reject Hover */
+
+.managerTable .rejectLeaveButton:hover {
+    background-color: #FDECEC;
 }
